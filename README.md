@@ -291,7 +291,7 @@ Minimal images include only the Posit product, the base OS, and the system packa
 
 ## Multi-platform support
 
-Every image builds for `linux/amd64` and `linux/arm64`. Your container runtime pulls the image for your host architecture.
+Images on the default OS build for `linux/amd64` and `linux/arm64`. Your container runtime pulls the image for your host architecture.
 
 ## Share your feedback
 
