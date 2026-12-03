@@ -19,3 +19,7 @@ Do not make changes directly on `main`; use a topic branch.
 - `../images-workbench/` - Posit Workbench images: `workbench` (Standard/Minimal variants), `workbench-session` (R x Python matrix), `workbench-session-init`.
 - `../images-examples/` - Examples for using and extending Posit container images.
 - `../helm/` - Helm charts for Posit products: Connect, Workbench, Package Manager, and Chronicle.
+
+## Release lifecycle and OS policy
+
+Follow the invariants in the [bakery skill](https://github.com/posit-dev/images-shared/blob/main/plugins/bakery/skills/bakery/SKILL.md#release-lifecycle-and-os-policy-public-docs) and never state an end date for Ubuntu 22.04. The `README.md` section `#rebuild-and-os-policy` is the source of truth. Other repos link to it, so do not change the anchor.
