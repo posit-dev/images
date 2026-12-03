@@ -223,9 +223,11 @@ Posit changes the default OS 12 months after an OS version is released. Tags wit
 
 Posit stops building an OS version six months after the second major release that follows it. Major releases use the OS vendor's numbering. For Ubuntu, only LTS releases count.
 
+This rule applies to OS versions that Posit adds from now on. Ubuntu 22.04 is an exception. New releases include Ubuntu 22.04 until a future cutoff release. Each release that includes Ubuntu 22.04 keeps it for the life of that release.
+
 ### Example
 
-Ubuntu 26.04 is released in April 2026. Posit adds it in the first product release that supports it. Posit changes the default OS to Ubuntu 26.04 in April 2027. Posit stops building Ubuntu 22.04 six months after Ubuntu 26.04 is released.
+Ubuntu 26.04 is released in April 2026. Posit adds it in the first product release that supports it. Posit changes the default OS to Ubuntu 26.04 in April 2027. Posit stops building Ubuntu 24.04 six months after Ubuntu 28.04 is released.
 
 ## Registries
 
