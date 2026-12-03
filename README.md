@@ -248,21 +248,19 @@ All product image repositories use shared tooling from the [images-shared](https
 
 ## Design principles
 
-### Static definitions
+### Extensibility
 
-Each `Containerfile` (or `Dockerfile`) is static and supports multiple container build tools (for example, [docker buildx bake](https://github.com/docker/buildx#installing) and [podman](https://podman-desktop.io/docs/installation)). Bakery generates Containerfiles from [Jinja2 templates](https://github.com/posit-dev/images-shared/blob/main/posit-bakery/TEMPLATING.md), resolves [dependency versions][bakery-dependency], and renders templates into build-ready files with no runtime logic.
+Start from a Minimal image and add the dependencies you need. The [extending examples](https://github.com/posit-dev/images-examples/tree/main/extending) show how.
 
 ### Security
 
-Images get current system security patches through weekly rebuilds. See [Rebuild and OS policy](#rebuild-and-os-policy).
+Images get current system security patches through weekly rebuilds. See [Rebuild and OS policy](#rebuild-and-os-policy). Pinned language versions and the minimal footprint, described below, keep each rebuild small.
 
-### ARM64 support
+### Open and auditable
 
-Posit is adding [multi-platform images](https://docs.docker.com/build/building/multi-platform/) as ARM64 chipset support rolls out across products.
+The image definitions, build tooling, and Containerfiles are public. You can review what goes into each image.
 
-[Package Manager](https://github.com/posit-dev/images-package-manager) and [Connect](https://github.com/posit-dev/images-connect) have multi-platform images that support `linux/amd64` and `linux/arm64`.
-
-### Extensibility
+### Configuration-driven builds
 
 A single [configuration file][bakery-configuration] (`bakery.yaml`) defines the following:
 
@@ -276,6 +274,26 @@ A single [configuration file][bakery-configuration] (`bakery.yaml`) defines the 
 | Platforms | `linux/amd64`, `linux/arm64` |
 | [Tags][bakery-tag] | `latest`, `2026.04.1-ubuntu-24.04` |
 | [Registries][bakery-registry] | Docker Hub, GHCR |
+
+### Static definitions
+
+Each `Containerfile` (or `Dockerfile`) is static and supports multiple container build tools (for example, [docker buildx bake](https://github.com/docker/buildx#installing) and [podman](https://podman-desktop.io/docs/installation)). Bakery generates Containerfiles from [Jinja2 templates](https://github.com/posit-dev/images-shared/blob/main/posit-bakery/TEMPLATING.md), resolves [dependency versions][bakery-dependency], and renders templates into build-ready files with no runtime logic.
+
+### Pinned, reproducible builds
+
+Each release pins its Python, R, and Quarto versions in its Containerfile. Weekly rebuilds update system packages. Language versions change only in a new release.
+
+### Tested images
+
+Each image version ships a Goss test file (`test/goss.yaml`).
+
+### Minimal dependency footprint
+
+Minimal images include only the Posit product, the base OS, and the system packages the product needs. Fewer packages mean fewer CVEs to triage and simpler SBOMs.
+
+## Multi-platform support
+
+Every image builds for `linux/amd64` and `linux/arm64`. Your container runtime pulls the image for your host architecture.
 
 ## Share your feedback
 
