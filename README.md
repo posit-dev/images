@@ -209,7 +209,15 @@ Tags without an OS suffix use the default OS. See [Rebuild and OS policy](#rebui
 
 Posit rebuilds the three most recent monthly releases every week, at the newest patch version of each. Each rebuild updates system packages. It does not change the Python, R, or Quarto versions in a release.
 
-Posit does not rebuild releases outside this window weekly. To receive weekly updates, use one of the three most recent releases.
+Older releases get rebuilds only for critical vulnerabilities. Posit stops building a release 18 months after it ships, the same support period as Posit products. To receive weekly updates, use one of the three most recent releases.
+
+### Running older releases
+
+Containers are optional. Posit provides them to make deployment and upgrades easy. If you run a release outside the weekly window, you are responsible for keeping its OS packages up to date. You can rebuild the image from its Containerfile in the image repository.
+
+### Upgrading
+
+To upgrade, change the version in the image tag. If you extend a Minimal image, change the version in your `FROM` line and rebuild. Your extensions carry over. See [Extending images](#extending-images).
 
 ### Adding OS versions
 
@@ -223,7 +231,7 @@ Posit changes the default OS 12 months after an OS version is released. Tags wit
 
 Posit stops building an OS version six months after the second major release that follows it. Major releases use the OS vendor's numbering. For Ubuntu, only LTS releases count.
 
-This rule applies to OS versions that Posit adds from now on. Ubuntu 22.04 is an exception. New releases include Ubuntu 22.04 until a future cutoff release. Each release that includes Ubuntu 22.04 keeps it for the life of that release.
+Ubuntu 22.04 is excluded from this policy.
 
 ### Example
 
