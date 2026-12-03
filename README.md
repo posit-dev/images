@@ -207,17 +207,25 @@ Tags without an OS suffix use the default OS. See [Rebuild and OS policy](#rebui
 
 ### Rebuilds
 
-Posit rebuilds the three most recent monthly releases every week, at the latest patch version of each. Each rebuild updates system packages. It does not change the Python, R, or Quarto versions in a release.
+Posit rebuilds the three most recent monthly releases every week, at the newest patch version of each. Each rebuild updates system packages. It does not change the Python, R, or Quarto versions in a release.
 
-Releases outside this window are not rebuilt weekly. To receive weekly updates, use one of the three most recent releases.
+Posit does not rebuild releases outside this window weekly. To receive weekly updates, use one of the three most recent releases.
 
-### OS rules
+### Adding OS versions
 
-- **New OS versions.** Posit adds an OS version to a product in the first product release that supports it.
-- **Default OS.** The default OS changes 12 months after an OS version is released. Tags without an OS suffix, including `latest`, use the default OS.
-- **OS removal.** Posit stops building an OS version six months after the second major release that follows it. Major releases are counted as the OS vendor counts them. For Ubuntu, only LTS releases count.
+Posit adds an OS version to a product in the first product release that supports it.
 
-For example, Ubuntu 26.04 is released in April 2026. Posit adds it in the first product release that supports it. It becomes the default 12 months after its release, in April 2027. Ubuntu 22.04 is removed six months after Ubuntu 26.04 is released.
+### Changing the default OS
+
+Posit changes the default OS 12 months after an OS version is released. Tags without an OS suffix, including `latest`, use the default OS.
+
+### Removing OS versions
+
+Posit stops building an OS version six months after the second major release that follows it. Major releases use the OS vendor's numbering. For Ubuntu, only LTS releases count.
+
+### Example
+
+Ubuntu 26.04 is released in April 2026. Posit adds it in the first product release that supports it. Posit changes the default OS to Ubuntu 26.04 in April 2027. Posit stops building Ubuntu 22.04 six months after Ubuntu 26.04 is released.
 
 ## Registries
 
