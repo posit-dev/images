@@ -184,7 +184,14 @@ See the [image migration guide](https://docs.posit.co/helm/docs/migrating-to-pos
 | Standard | `-std` | Pre-configured runtime that runs out of the box. Includes R, Python, and Quarto for Connect and Workbench; R and Python for Package Manager.               |
 | Minimal  | `-min` | Base image for custom builds. Not fully functional until extended.                                                                                         |
 
-For examples of extending Minimal base images, see the [extending examples](https://github.com/posit-dev/images-examples/tree/main/extending).
+## Extending images
+
+Minimal (`-min`) images are base images for custom builds. All examples live in [images-examples](https://github.com/posit-dev/images-examples):
+
+- [Posit Connect](https://github.com/posit-dev/images-examples/tree/main/extending/connect)
+- [Posit Workbench](https://github.com/posit-dev/images-examples/tree/main/extending/workbench)
+- [Full extending index](https://github.com/posit-dev/images-examples/tree/main/extending) (includes Package Manager and shared examples)
+- [Bakery templating examples](https://github.com/posit-dev/images-examples/tree/main/bakery)
 
 ## Image tag format
 
