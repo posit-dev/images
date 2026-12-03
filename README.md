@@ -209,7 +209,7 @@ Tags without an OS suffix use the default OS. See [Rebuild and OS policy](#rebui
 
 Posit rebuilds the three most recent monthly releases every week, at the newest patch version of each. Each rebuild updates system packages. It does not change the Python, R, or Quarto versions in a release.
 
-Older releases get rebuilds only for critical vulnerabilities. Posit stops building a release 18 months after it ships, the same support period as Posit products. To receive weekly updates, use one of the three most recent releases.
+Older releases get rebuilds only for critical vulnerabilities. Posit stops building a release 18 months after its release month, the same period that Posit supports each product release. See the [Support Program](https://posit.co/about/support-agreement/) and [Supported versions](https://docs.posit.co/supported-versions/). To receive weekly updates, use one of the three most recent releases.
 
 ### Running older releases
 
@@ -221,7 +221,7 @@ To upgrade, change the version in the image tag. If you extend a Minimal image, 
 
 ### Adding OS versions
 
-Posit adds an OS version to a product in the first product release that supports it.
+Posit adds an OS version to a product in the first product release that supports it. For the OS versions and architectures each product supports, see [Platform support](https://docs.posit.co/platform-support.html).
 
 ### Changing the default OS
 
