@@ -22,4 +22,4 @@ Do not make changes directly on `main`; use a topic branch.
 
 ## Release lifecycle and OS policy
 
-Follow the invariants in the [bakery skill](https://github.com/posit-dev/images-shared/blob/main/plugins/bakery/skills/bakery/SKILL.md#release-lifecycle-and-os-policy-public-docs) and never state an end date for Ubuntu 22.04. The `README.md` section `#rebuild-and-os-policy` is the source of truth. Other repos link to it, so do not change the anchor.
+Follow the invariants in the [bakery skill](https://github.com/posit-dev/images-shared/blob/main/plugins/bakery/skills/bakery/SKILL.md#12-release-lifecycle-and-os-policy-public-docs) and never state an end date for Ubuntu 22.04. The `README.md` section `#rebuild-and-os-policy` is the source of truth. Other repos link to it, so do not change the anchor.
