@@ -195,7 +195,7 @@ Minimal (`-min`) images are base images for custom builds. All examples live in 
 
 ## Image tag format
 
-Ubuntu 24.04 is the default OS for all images. See [Rebuild and OS policy](#rebuild-and-os-policy).
+Tags without an OS suffix use the default OS. See [Rebuild and OS policy](#rebuild-and-os-policy).
 
 - `{version}`: latest OS, standard variant (for example, `2026.04.1`)
 - `{version}-{os}`: explicit OS, standard variant (for example, `2026.04.1-ubuntu-24.04`)
@@ -205,11 +205,19 @@ Ubuntu 24.04 is the default OS for all images. See [Rebuild and OS policy](#rebu
 
 ## Rebuild and OS policy
 
-**Rebuilds.** Posit rebuilds the three most recent monthly releases at their latest patch version every week. This applies current system security patches. Releases outside this window are not rebuilt weekly.
+### Rebuilds
 
-**Default OS.** Ubuntu 24.04 is the default OS for all images. A new Ubuntu LTS becomes the default one year after its release. Ubuntu 26.04 becomes the default in April or May 2027.
+Posit rebuilds the three most recent monthly releases every week, at the latest patch version of each. Each rebuild updates system packages. It does not change the Python, R, or Quarto versions in a release.
 
-**New OS versions.** Posit adds a new OS version as soon as the product supports it.
+Releases outside this window are not rebuilt weekly. To receive weekly updates, use one of the three most recent releases.
+
+### OS rules
+
+- **New OS versions.** Posit adds an OS version to a product in the first product release that supports it.
+- **Default OS.** The default OS changes 12 months after an OS version is released. Tags without an OS suffix, including `latest`, use the default OS.
+- **OS removal.** Posit stops building an OS version six months after the second major release that follows it. Major releases are counted as the OS vendor counts them. For Ubuntu, only LTS releases count.
+
+For example, Ubuntu 26.04 is released in April 2026. Posit adds it in the first product release that supports it. It becomes the default 12 months after its release, in April 2027. Ubuntu 22.04 is removed six months after Ubuntu 26.04 is released.
 
 ## Registries
 
