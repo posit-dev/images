@@ -162,7 +162,7 @@ These images are the default in [Posit Helm chart](https://docs.posit.co/helm/) 
 
 ## Differences from legacy images
 
-These images replace the ones at [rstudio/rstudio-docker-products](https://github.com/rstudio/rstudio-docker-products). Posit will keep updating the legacy images until the end of 2026 and will stop publishing them after that. The images already published will remain available.
+These images replace the ones at [rstudio/rstudio-docker-products](https://github.com/rstudio/rstudio-docker-products). The 2026.12 release is the last release built for the `rstudio` images. The images already published remain available.
 
 See the [image migration guide](https://docs.posit.co/helm/docs/migrating-to-posit-images.html) for Helm chart migration. The Posit image links below point to image-specific migration guidance.
 
@@ -195,13 +195,21 @@ Minimal (`-min`) images are base images for custom builds. All examples live in 
 
 ## Image tag format
 
-Ubuntu 24.04 is the default OS for all images. A new Ubuntu LTS becomes the default one year after its release, so Ubuntu 26.04 will become the default in April or May 2027. Posit adds a new OS version as soon as the product supports it.
+Ubuntu 24.04 is the default OS for all images. See [Rebuild and OS policy](#rebuild-and-os-policy).
 
 - `{version}`: latest OS, standard variant (for example, `2026.04.1`)
 - `{version}-{os}`: explicit OS, standard variant (for example, `2026.04.1-ubuntu-24.04`)
 - `{version}-{os}-{variant}`: explicit OS and variant (for example, `2026.04.1-ubuntu-24.04-std`)
 - `latest`: latest version, default OS, standard variant
 - **Content and session images**: `R{r_version}-python{python_version}-{os}` (for example, `R4.5.2-python3.14.3-ubuntu-24.04`)
+
+## Rebuild and OS policy
+
+**Rebuilds.** Posit rebuilds the three most recent monthly releases at their latest patch version every week. This applies current system security patches. Releases outside this window are not rebuilt weekly.
+
+**Default OS.** Ubuntu 24.04 is the default OS for all images. A new Ubuntu LTS becomes the default one year after its release. Ubuntu 26.04 becomes the default in April or May 2027.
+
+**New OS versions.** Posit adds a new OS version as soon as the product supports it.
 
 ## Registries
 
@@ -217,9 +225,9 @@ Ubuntu 24.04 is the default OS for all images. A new Ubuntu LTS becomes the defa
 | [images-connect](https://github.com/posit-dev/images-connect) | Posit Connect container images                                                                                 |
 | [images-package-manager](https://github.com/posit-dev/images-package-manager) | Posit Package Manager container images                                                                         |
 | [images-workbench](https://github.com/posit-dev/images-workbench) | Posit Workbench container images                                                                               |
-| [images-specialized](https://github.com/posit-dev/images-specialized) | Specialized container images (for example, Workbench for Microsoft Azure ML, Workbench for Google Cloud Workstations) |
+| [images-specialized](https://github.com/posit-dev/images-specialized) | Specialized container images (for example, Workbench for Microsoft Azure ML, Workbench for Google Cloud Workstations, RStudio on Amazon SageMaker AI) |
 
-Specialized images are pre-configured for managed cloud platforms and are consumed through those platforms rather than directly via `docker run`. See the [images-specialized README](https://github.com/posit-dev/images-specialized) for platform-specific guidance.
+Specialized images are pre-configured for managed cloud platforms and are consumed through those platforms rather than directly via `docker run`. See the [images-specialized README](https://github.com/posit-dev/images-specialized) for platform-specific guidance. The RStudio image for Amazon SageMaker AI is pinned to the Workbench release that AWS supports, so it does not track new Workbench releases.
 
 ### Examples and tooling
 
@@ -246,7 +254,7 @@ Each `Containerfile` (or `Dockerfile`) is static and supports multiple container
 
 ### Security
 
-Posit rebuilds the three most recent monthly releases, at their latest patch version, every week so system packages use current security patches. Releases outside that window are not rebuilt weekly.
+Images get current system security patches through weekly rebuilds. See [Rebuild and OS policy](#rebuild-and-os-policy).
 
 ### ARM64 support
 
