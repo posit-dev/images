@@ -195,7 +195,7 @@ Minimal (`-min`) images are base images for custom builds. All examples live in 
 
 ## Image tag format
 
-Ubuntu 24.04 is the default OS for all images.
+Ubuntu 24.04 is the default OS for all images. A new Ubuntu LTS becomes the default one year after its release, so Ubuntu 26.04 will become the default in April or May 2027. Posit adds a new OS version as soon as the product supports it.
 
 - `{version}`: latest OS, standard variant (for example, `2026.04.1`)
 - `{version}-{os}`: explicit OS, standard variant (for example, `2026.04.1-ubuntu-24.04`)
@@ -246,7 +246,7 @@ Each `Containerfile` (or `Dockerfile`) is static and supports multiple container
 
 ### Security
 
-Posit rebuilds images for [all supported product versions](https://docs.posit.co/supported-versions/) weekly so system packages use current security patches.
+Posit rebuilds the three most recent monthly releases, at their latest patch version, every week so system packages use current security patches. Releases outside that window are not rebuilt weekly.
 
 ### ARM64 support
 
