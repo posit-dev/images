@@ -275,11 +275,9 @@ A single [configuration file][bakery-configuration] (`bakery.yaml`) defines the 
 | [Tags][bakery-tag] | `latest`, `2026.04.1-ubuntu-24.04` |
 | [Registries][bakery-registry] | Docker Hub, GHCR |
 
-### Static definitions
+### Static, pinned builds
 
 Each `Containerfile` (or `Dockerfile`) is static and supports multiple container build tools (for example, [docker buildx bake](https://github.com/docker/buildx#installing) and [podman](https://podman-desktop.io/docs/installation)). Bakery generates Containerfiles from [Jinja2 templates](https://github.com/posit-dev/images-shared/blob/main/posit-bakery/TEMPLATING.md), resolves [dependency versions][bakery-dependency], and renders templates into build-ready files with no runtime logic.
-
-### Pinned, reproducible builds
 
 Each release pins its Python, R, and Quarto versions in its Containerfile. Weekly rebuilds update system packages. Language versions change only in a new release.
 
