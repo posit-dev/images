@@ -162,7 +162,7 @@ These images are the default in [Posit Helm chart](https://docs.posit.co/helm/) 
 
 ## Differences from legacy images
 
-These images replace the ones at [rstudio/rstudio-docker-products](https://github.com/rstudio/rstudio-docker-products). Posit will keep updating the legacy images until the end of 2026 and will stop publishing them after that. The images already published will remain available.
+These images replace the ones at [rstudio/rstudio-docker-products](https://github.com/rstudio/rstudio-docker-products). The 2026.12 release is the last release built for the `rstudio` images. The images already published remain available.
 
 See the [image migration guide](https://docs.posit.co/helm/docs/migrating-to-posit-images.html) for Helm chart migration. The Posit image links below point to image-specific migration guidance.
 
@@ -184,17 +184,58 @@ See the [image migration guide](https://docs.posit.co/helm/docs/migrating-to-pos
 | Standard | `-std` | Pre-configured runtime that runs out of the box. Includes R, Python, and Quarto for Connect and Workbench; R and Python for Package Manager.               |
 | Minimal  | `-min` | Base image for custom builds. Not fully functional until extended.                                                                                         |
 
-For examples of extending Minimal base images, see the [extending examples](https://github.com/posit-dev/images-examples/tree/main/extending).
+## Extending images
+
+Minimal (`-min`) images are base images for custom builds. All examples live in [images-examples](https://github.com/posit-dev/images-examples):
+
+- [Posit Connect](https://github.com/posit-dev/images-examples/tree/main/extending/connect)
+- [Posit Workbench](https://github.com/posit-dev/images-examples/tree/main/extending/workbench)
+- [Full extending index](https://github.com/posit-dev/images-examples/tree/main/extending) (includes Package Manager and shared examples)
+- [Bakery templating examples](https://github.com/posit-dev/images-examples/tree/main/bakery)
 
 ## Image tag format
 
-Ubuntu 24.04 is the default OS for all images.
+Tags without an OS suffix use the default OS. See [Rebuild and OS policy](#rebuild-and-os-policy).
 
 - `{version}`: latest OS, standard variant (for example, `2026.04.1`)
 - `{version}-{os}`: explicit OS, standard variant (for example, `2026.04.1-ubuntu-24.04`)
 - `{version}-{os}-{variant}`: explicit OS and variant (for example, `2026.04.1-ubuntu-24.04-std`)
 - `latest`: latest version, default OS, standard variant
 - **Content and session images**: `R{r_version}-python{python_version}-{os}` (for example, `R4.5.2-python3.14.3-ubuntu-24.04`)
+
+## Rebuild and OS policy
+
+### Rebuilds
+
+Posit rebuilds the three most recent monthly releases every week, at the newest patch version of each. Each rebuild updates system packages. It does not change the Python, R, or Quarto versions in a release.
+
+Older releases get rebuilds only for critical vulnerabilities. Posit stops building a release 18 months after its release month, the same period that Posit supports each product release. See the [Support Program](https://posit.co/about/support-agreement/) and [Supported versions](https://docs.posit.co/supported-versions/). To receive weekly updates, use one of the three most recent releases.
+
+### Running older releases
+
+Containers are optional. Posit provides them to make deployment and upgrades easy. If you run a release outside the weekly window, you are responsible for keeping its OS packages up to date. You can rebuild the image from its Containerfile in the image repository.
+
+### Upgrading
+
+To upgrade, change the version in the image tag. If you extend a Minimal image, change the version in your `FROM` line and rebuild. Your extensions carry over. See [Extending images](#extending-images).
+
+### Adding OS versions
+
+Posit adds an OS version to a product in the first product release that supports it. For the OS versions and architectures each product supports, see [Platform support](https://docs.posit.co/platform-support.html).
+
+### Changing the default OS
+
+Posit changes the default OS 12 months after an OS version is released. Tags without an OS suffix, including `latest`, use the default OS.
+
+### Removing OS versions
+
+Posit stops building an OS version six months after the second major release that follows it. Major releases use the OS vendor's numbering. For Ubuntu, only LTS releases count.
+
+Ubuntu 22.04 is excluded from this policy.
+
+### Example
+
+Ubuntu 26.04 is released in April 2026. Posit adds it in the first product release that supports it. Posit changes the default OS to Ubuntu 26.04 in April 2027. Posit stops building Ubuntu 24.04 six months after Ubuntu 28.04 is released.
 
 ## Registries
 
@@ -210,9 +251,9 @@ Ubuntu 24.04 is the default OS for all images.
 | [images-connect](https://github.com/posit-dev/images-connect) | Posit Connect container images                                                                                 |
 | [images-package-manager](https://github.com/posit-dev/images-package-manager) | Posit Package Manager container images                                                                         |
 | [images-workbench](https://github.com/posit-dev/images-workbench) | Posit Workbench container images                                                                               |
-| [images-specialized](https://github.com/posit-dev/images-specialized) | Specialized container images (for example, Workbench for Microsoft Azure ML, Workbench for Google Cloud Workstations) |
+| [images-specialized](https://github.com/posit-dev/images-specialized) | Specialized container images (for example, Workbench for Microsoft Azure ML, Workbench for Google Cloud Workstations, RStudio on Amazon SageMaker AI) |
 
-Specialized images are pre-configured for managed cloud platforms and are consumed through those platforms rather than directly via `docker run`. See the [images-specialized README](https://github.com/posit-dev/images-specialized) for platform-specific guidance.
+Specialized images are pre-configured for managed cloud platforms and are consumed through those platforms rather than directly via `docker run`. See the [images-specialized README](https://github.com/posit-dev/images-specialized) for platform-specific guidance. The RStudio image for Amazon SageMaker AI is pinned to the Workbench release that AWS supports, so it does not track new Workbench releases.
 
 ### Examples and tooling
 
@@ -233,21 +274,19 @@ All product image repositories use shared tooling from the [images-shared](https
 
 ## Design principles
 
-### Static definitions
+### Extensibility
 
-Each `Containerfile` (or `Dockerfile`) is static and supports multiple container build tools (for example, [docker buildx bake](https://github.com/docker/buildx#installing) and [podman](https://podman-desktop.io/docs/installation)). Bakery generates Containerfiles from [Jinja2 templates](https://github.com/posit-dev/images-shared/blob/main/posit-bakery/TEMPLATING.md), resolves [dependency versions][bakery-dependency], and renders templates into build-ready files with no runtime logic.
+Start from a Minimal image and add the dependencies you need. The [extending examples](https://github.com/posit-dev/images-examples/tree/main/extending) show how.
 
 ### Security
 
-Posit rebuilds images for [all supported product versions](https://docs.posit.co/supported-versions/) weekly so system packages use current security patches.
+Images get current system security patches through weekly rebuilds. See [Rebuild and OS policy](#rebuild-and-os-policy). Pinned language versions and the minimal footprint, described below, keep each rebuild small.
 
-### ARM64 support
+### Open and auditable
 
-Posit is adding [multi-platform images](https://docs.docker.com/build/building/multi-platform/) as ARM64 chipset support rolls out across products.
+The image definitions, build tooling, and Containerfiles are public. You can review what goes into each image.
 
-[Package Manager](https://github.com/posit-dev/images-package-manager) and [Connect](https://github.com/posit-dev/images-connect) have multi-platform images that support `linux/amd64` and `linux/arm64`.
-
-### Extensibility
+### Configuration-driven builds
 
 A single [configuration file][bakery-configuration] (`bakery.yaml`) defines the following:
 
@@ -261,6 +300,24 @@ A single [configuration file][bakery-configuration] (`bakery.yaml`) defines the 
 | Platforms | `linux/amd64`, `linux/arm64` |
 | [Tags][bakery-tag] | `latest`, `2026.04.1-ubuntu-24.04` |
 | [Registries][bakery-registry] | Docker Hub, GHCR |
+
+### Static, reproducible builds with pinned dependencies
+
+Each `Containerfile` (or `Dockerfile`) is static and supports multiple container build tools (for example, [docker buildx bake](https://github.com/docker/buildx#installing) and [podman](https://podman-desktop.io/docs/installation)). Bakery generates Containerfiles from [Jinja2 templates](https://github.com/posit-dev/images-shared/blob/main/posit-bakery/TEMPLATING.md), resolves [dependency versions][bakery-dependency], and renders templates into build-ready files with no runtime logic.
+
+Each release pins its Python, R, and Quarto versions in its Containerfile. Weekly rebuilds update system packages. Language versions change only in a new release.
+
+### Tested images
+
+Each image version ships a Goss test file (`test/goss.yaml`).
+
+### Minimal dependency footprint
+
+Minimal images include only the Posit product, the base OS, and the system packages the product needs. Fewer packages mean fewer CVEs to triage and simpler SBOMs.
+
+## Multi-platform support
+
+Images on the default OS build for `linux/amd64` and `linux/arm64`. Your container runtime pulls the image for your host architecture.
 
 ## Share your feedback
 
